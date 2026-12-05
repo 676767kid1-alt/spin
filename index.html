@@ -1,0 +1,73 @@
+<html>
+    <head>
+        <style>
+            .parent {
+                background-color: blue;
+                height: 400px;
+                width: 400px;
+            }
+
+            .child {
+                background-color: red;
+                height: 50%;
+                width: 50%;
+            }
+
+            .child2 {
+                background-color: green;
+                height: 50%;
+                width: 50%;
+            }
+            .parent:hover .child {
+                animation: left-to-right 1ms ease-in 1000000000000 reverse;
+            }
+
+            .parent:hover .child2 {
+                animation: l-t-r 50ms ease-in 100000000000 alternate; 
+            }
+
+            @keyframes l-t-r {
+                25% {
+                    transform: translateY(-100%);
+                }
+
+                50% {
+                    transform: translateX(100%) translateY(-100%);
+                }
+
+                75% {
+                    transform: translateX(100%) translateY(0%);
+                }
+                100% {
+                    transform: translateX(0%);
+                }
+            }
+            @keyframes left-to-right {
+                25% {
+                    transform: translateX(100%);
+                }
+
+                50% {
+                    transform: translateY(100%) translateX(100%);
+                }
+
+                75% {
+                    transform: translateX(0%) translateY(100%);
+                }
+
+                100% {
+                    transform: translateY(0%);
+                }
+
+
+            }
+        </style>
+    </head>
+    <body>
+        <div class="parent">
+            <div class="child"></div>
+            <div class="child2"></div>
+        </div>
+        <h1 class="header"><span>hover on this blue block</span><h1>
+    </body>
+</html>
